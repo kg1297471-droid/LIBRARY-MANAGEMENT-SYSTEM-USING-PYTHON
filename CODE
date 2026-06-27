@@ -1,0 +1,55 @@
+import mysql.connector
+conn=mysql.connector.connect(host='localhost',user='root',password='kartik123##',database='linrary_management_system')
+
+cursor=conn.cursor()
+
+print('connected succesfully')
+def book_input():
+    book_input=int(input("Enter no of inputs : "))
+    i=0
+    while(i<=book_input):
+        book_name=str(input("Enter the name of the book : " ))
+        book_id=int(input("Enter the id of the book : "))
+        book_author=str(input("Enter the author name : "))
+
+        query ="INSERT INTO book_detail(book_name,book_id,author_name)VALUES(%s,%s,%s)"
+        Values=(book_name, book_id, book_author)
+
+        cursor.execute(query,Values)
+        conn.commit()
+        print("Book Added Succesfully")
+        i+=1
+
+def book_find():
+    print("How you want to find the book")
+    print("For book name press 1")
+    print("from book id press 2")
+    chc=int(input("Enter any one choice : "))
+    turn=int(input("Enter how many books you want to find"))
+    i=0
+    while(i<turn):
+         if chc==1:
+             book_name=str(input("Enter the name of the book"))
+             query="SELECT * from book_detail where book_name = %s"
+             Values=(book_name,)
+             cursor.execute(query, Values)
+             result = cursor.fetchone()
+             if result:
+                           print(result)
+             else:
+                 print("Book not found")
+        
+        
+    
+
+print("Choose any one by inputting number")
+print("Want to Add Book press 1 ")
+print("Want to find book 2")
+choice=int(input("Enter any one choice"))
+if choice==1:
+    book_input()
+elif choice==2:
+    book_find()
+
+cursor.close()
+conn.close()
