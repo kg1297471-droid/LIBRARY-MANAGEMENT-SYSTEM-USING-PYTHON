@@ -1,0 +1,26 @@
+# Library Management System (Python + MySQL)
+
+A simple **Library Management System** developed using **Python** and **MySQL**. This project demonstrates Python's integration with a MySQL database and provides basic library management functionality through a menu-driven interface.
+
+## Features
+
+* 📚 Add new books to the library database.
+* 🔍 Find books by Book ID or Book Name.
+* 🗄️ Stores all book records in a MySQL database.
+* 🖥️ Simple command-line interface.
+
+## Technologies Used
+
+* Python 3
+* MySQL
+* mysql-connector-python
+
+## Future Improvements
+
+* Book Issue System
+* Return Book Functionality
+* View Issued Books
+* Delete and Update Book Records
+* User Authentication
+
+This project was built as part of my learning journey in Python programming and database management.
